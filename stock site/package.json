@@ -1,0 +1,16 @@
+{
+  "name": "brendino-bucks",
+  "version": "1.0.0",
+  "description": "A gambling and trading game with fake currency",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": ["gambling", "trading", "game", "nodejs", "express"],
+  "author": "",
+  "license": "ISC"
+}

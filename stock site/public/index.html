@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brendino Bucks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafbfc;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 2rem 0;
+            background: #ffffff;
+            color: #1e40af;
+            font-size: 2.5rem;
+            font-weight: 700;
+            border-bottom: 2px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        h2, h3, h4 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+
+        .hidden { 
+            display: none; 
+        }
+
+        /* Auth Section */
+        #auth-section {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        #auth-section div {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Game Section */
+        #game-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        #game-section > h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #game-section > h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #059669;
+            margin-bottom: 1.5rem;
+        }
+
+        #daily-bonus {
+            text-align: center;
+            background: #dcfce7;
+            color: #059669;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Navigation */
+        #game-section > div:first-of-type {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Input Fields */
+        input, select {
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        /* Sections */
+        .section {
+            background: #ffffff;
+            margin: 1.5rem 0;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* Stocks Section */
+        #stocks-container > div {
+            background: #f8fafc;
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        #stocks-container > div > div:last-child {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+
+        .chart {
+            width: 100%;
+            height: 100%;
+        }
+
+        .portfolio-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #eff6ff;
+            border-radius: 6px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .stock-info {
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        /* Transfer Section */
+        #transfer-section > div {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        #transfer-result {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #059669;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Leaderboard Section */
+        .leaderboard-item {
+            margin: 0.75rem 0;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            transition: background-color 0.2s ease;
+        }
+
+        .user-rank {
+            background: #fef3c7;
+            border-color: #fbbf24;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #game-section {
+                padding: 0 0.5rem;
+            }
+            
+            .section {
+                margin: 1rem 0;
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+                padding: 1.5rem 0;
+            }
+            
+            button {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="main-content">
+        <h1>Brendino Bucks Trading</h1>
+        
+        <!-- Login Section -->
+        <div id="auth-section">
+            <h2>Welcome to Brendino Bucks!</h2>
+            <div>
+                <input type="text" id="username" placeholder="Enter username">
+                <button onclick="login()">Login / Register</button>
+                <button onclick="clearLocalData()" style="background: #dc2626; margin-top: 0.5rem;">Clear Local Data</button>
+            </div>
+        </div>
+
+        <!-- Main Game Section -->
+        <div id="game-section" class="hidden">
+            <h2>Welcome, <span id="player-name"></span>!</h2>
+            <h3>Balance: $<span id="balance">0</span></h3>
+            <div id="daily-bonus" class="hidden">🎉 Daily bonus: +$20!</div>
+
+            <!-- Navigation -->
+            <div>
+                <button onclick="showSection('stocks')">Stocks</button>
+                <button onclick="showSection('transfer')">Transfer</button>
+                <button onclick="showSection('leaderboard')">Leaderboard</button>
+            </div>
+
+            <!-- Stocks Section -->
+            <div id="stocks-section" class="section hidden">
+                <h3>Stock Market</h3>
+                <div id="stocks-container"></div>
+                <div>
+                    <h4>Your Portfolio</h4>
+                    <div id="portfolio"></div>
+                </div>
+            </div>
+
+            <!-- Transfer Section -->
+            <div id="transfer-section" class="section hidden">
+                <h3>Transfer Money</h3>
+                <div>
+                    <input type="text" id="transfer-to" placeholder="Recipient username">
+                    <input type="number" id="transfer-amount" placeholder="Amount" min="1">
+                    <button onclick="transferMoney()">Transfer</button>
+                </div>
+                <div id="transfer-result"></div>
+            </div>
+
+            <!-- Leaderboard Section -->
+            <div id="leaderboard-section" class="section hidden">
+                <h3>Leaderboard</h3>
+                <div id="leaderboard"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let stocks = {};
+
+        function clearLocalData() {
+            localStorage.removeItem('brendinoBucksUser');
+            location.reload();
+        }
+
+        // Authentication - Combined login/register
+        async function login() {
+            const username = document.getElementById('username').value.trim();
+            if (!username) {
+                alert('Please enter a username');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = { username, ...data.user };
+                    
+                    // Save user to localStorage
+                    localStorage.setItem('brendinoBucksUser', JSON.stringify(currentUser));
+                    
+                    showGameSection();
+                    if (data.dailyBonus) {
+                        document.getElementById('daily-bonus').classList.remove('hidden');
+                        setTimeout(() => {
+                            document.getElementById('daily-bonus').classList.add('hidden');
+                        }, 3000);
+                    }
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Login failed:', error);
+                alert('Login failed. Please try again.');
+            }
+        }
+
+        function showGameSection() {
+            document.getElementById('auth-section').classList.add('hidden');
+            document.getElementById('game-section').classList.remove('hidden');
+            document.getElementById('player-name').textContent = currentUser.username;
+            updateBalance();
+            loadStocks();
+            loadLeaderboard();
+            showSection('stocks'); // Show stocks by default
+        }
+
+        function updateBalance() {
+            document.getElementById('balance').textContent = currentUser.money.toFixed(2);
+        }
+
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            // Show selected section
+            document.getElementById(section + '-section').classList.remove('hidden');
+            
+            if (section === 'leaderboard') {
+                loadLeaderboard();
+            }
+        }
+
+        // Stocks
+        async function loadStocks() {
+            try {
+                const response = await fetch('/api/stocks');
+                stocks = await response.json();
+                displayStocks();
+                displayPortfolio();
+            } catch (error) {
+                console.error('Failed to load stocks:', error);
+            }
+        }
+
+        function displayStocks() {
+            const container = document.getElementById('stocks-container');
+            container.innerHTML = '';
+
+            Object.entries(stocks).forEach(([symbol, stock]) => {
+                const userShares = currentUser.stocks[symbol] || 0;
+                const div = document.createElement('div');
+                div.innerHTML = `
+                    <h4>${stock.name} (${symbol}) - $${stock.price.toFixed(2)}</h4>
+                    <div class="stock-info">You own: ${userShares} shares</div>
+                    <div class="chart-container">
+                        <canvas class="chart" id="chart-${symbol}"></canvas>
+                    </div>
+                    <div>
+                        <input type="number" id="shares-${symbol}" placeholder="Shares" min="1">
+                        <button onclick="buyStock('${symbol}')">Buy</button>
+                        <button onclick="sellStock('${symbol}')">Sell</button>
+                    </div>
+                `;
+                container.appendChild(div);
+                
+                // Draw chart after DOM is updated
+                setTimeout(() => drawChart(symbol, stock.history), 0);
+            });
+        }
+
+        function drawChart(symbol, history) {
+            const canvas = document.getElementById(`chart-${symbol}`);
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const max = Math.max(...history);
+            const min = Math.min(...history);
+            const range = max - min || 1;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            history.forEach((price, index) => {
+                const x = (index / (history.length - 1)) * canvas.width;
+                const y = canvas.height - ((price - min) / range) * canvas.height;
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+
+            ctx.stroke();
+        }
+
+        function displayPortfolio() {
+            const container = document.getElementById('portfolio');
+            container.innerHTML = '';
+
+            if (Object.keys(currentUser.stocks).length === 0) {
+                container.innerHTML = '<p>No stocks owned</p>';
+                return;
+            }
+
+            let totalValue = 0;
+            Object.entries(currentUser.stocks).forEach(([symbol, shares]) => {
+                if (shares > 0) {
+                    const stock = stocks[symbol];
+                    if (stock) {
+                        const value = shares * stock.price;
+                        totalValue += value;
+                        const div = document.createElement('div');
+                        div.className = 'portfolio-item';
+                        div.innerHTML = `
+                            <strong>${stock.name} (${symbol})</strong><br>
+                            Shares: ${shares} | Current Price: $${stock.price.toFixed(2)}<br>
+                            Total Value: $${value.toFixed(2)}
+                        `;
+                        container.appendChild(div);
+                    }
+                }
+            });
+
+            if (totalValue > 0) {
+                const totalDiv = document.createElement('div');
+                totalDiv.className = 'portfolio-item';
+                totalDiv.style.backgroundColor = '#f0f9ff';
+                totalDiv.innerHTML = `<strong>Total Portfolio Value: $${totalValue.toFixed(2)}</strong>`;
+                container.appendChild(totalDiv);
+            }
+        }
+
+        async function buyStock(symbol) {
+            const shares = parseInt(document.getElementById(`shares-${symbol}`).value);
+            if (!shares || shares < 1) {
+                alert('Please enter valid number of shares');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/buy-stock', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: currentUser.username, symbol, shares })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = { username: currentUser.username, ...data.user };
+                    localStorage.setItem('brendinoBucksUser', JSON.stringify(currentUser));
+                    updateBalance();
+                    displayStocks();
+                    displayPortfolio();
+                    document.getElementById(`shares-${symbol}`).value = '';
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Failed to buy stock:', error);
+                alert('Failed to buy stock. Please try again.');
+            }
+        }
+
+        async function sellStock(symbol) {
+            const shares = parseInt(document.getElementById(`shares-${symbol}`).value);
+            if (!shares || shares < 1) {
+                alert('Please enter valid number of shares');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/sell-stock', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: currentUser.username, symbol, shares })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = { username: currentUser.username, ...data.user };
+                    localStorage.setItem('brendinoBucksUser', JSON.stringify(currentUser));
+                    updateBalance();
+                    displayStocks();
+                    displayPortfolio();
+                    document.getElementById(`shares-${symbol}`).value = '';
+                } else {
+                    alert(data.message);
+                }
+            } catch (error) {
+                console.error('Failed to sell stock:', error);
+                alert('Failed to sell stock. Please try again.');
+            }
+        }
+
+        // Transfer
+        async function transferMoney() {
+            const to = document.getElementById('transfer-to').value.trim();
+            const amount = parseFloat(document.getElementById('transfer-amount').value);
+            
+            if (!to || !amount || amount < 0.01) {
+                alert('Please enter valid recipient and amount');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/transfer', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ from: currentUser.username, to, amount })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    currentUser = { username: currentUser.username, ...data.user };
+                    localStorage.setItem('brendinoBucksUser', JSON.stringify(currentUser));
+                    updateBalance();
+                    document.getElementById('transfer-result').innerHTML = `Successfully transferred $${amount.toFixed(2)} to ${to}`;
+                    document.getElementById('transfer-to').value = '';
+                    document.getElementById('transfer-amount').value = '';
+                } else {
+                    alert(data.message);
+                    document.getElementById('transfer-result').innerHTML = `Transfer failed: ${data.message}`;
+                }
+            } catch (error) {
+                console.error('Failed to transfer money:', error);
+                alert('Failed to transfer money. Please try again.');
+            }
+        }
+
+        // Leaderboard
+        async function loadLeaderboard() {
+            try {
+                const response = await fetch('/api/leaderboard');
+                const leaderboard = await response.json();
+                
+                const container = document.getElementById('leaderboard');
+                container.innerHTML = '<h4>Top 10 Players</h4>';
+
+                const currentUserRank = leaderboard.findIndex(p => p.username === currentUser.username) + 1;
+                
+                // Show top 10
+                leaderboard.slice(0, 10).forEach((player, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'leaderboard-item';
+                    if (player.username === currentUser.username) {
+                        div.classList.add('user-rank');
+                    }
+                    div.innerHTML = `${index + 1}. ${player.username} - $${player.money.toFixed(2)}`;
+                    container.appendChild(div);
+                });
+
+                // Show current user's rank if not in top 10
+                if (currentUserRank > 10) {
+                    const div = document.createElement('div');
+                    div.className = 'leaderboard-item user-rank';
+                    div.innerHTML = `${currentUserRank}. ${currentUser.username} - $${currentUser.money.toFixed(2)} (Your rank)`;
+                    container.appendChild(div);
+                }
+            } catch (error) {
+                console.error('Failed to load leaderboard:', error);
+            }
+        }
+
+        // Update stocks every 10 seconds
+        setInterval(() => {
+            if (currentUser) {
+                loadStocks();
+            }
+        }, 10000);
+
+        // Auto-save user data periodically
+        setInterval(() => {
+            if (currentUser) {
+                localStorage.setItem('brendinoBucksUser', JSON.stringify(currentUser));
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
